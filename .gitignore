@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+package-lock.json
+build-installer.js
+setup.sed
+CRUZE_VPN_Production.zip
+CRUZE_VPN_Production_Final.zip
+CRUZE_VPN_Final_Production.zip
+*.conf
+config.json
+configs/
+CRUZE_VPN_Production_Final/

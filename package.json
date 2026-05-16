@@ -1,0 +1,48 @@
+{
+  "name": "cruze-vpn",
+  "version": "1.0.0",
+  "description": "CRUZE VPN - Premium VPN Client",
+  "main": "main.js",
+  "author": "errcruze",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder build --windows"
+  },
+  "build": {
+    "appId": "com.cruze.vpn",
+    "productName": "CRUZE VPN",
+    "compression": "store",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png",
+      "requestedExecutionLevel": "requireAdministrator",
+      "forceCodeSigning": false,
+      "cscLink": null
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CRUZE VPN",
+      "runAfterFinish": true
+    },
+    "extraResources": [
+      "vpn.conf",
+      "wireguard-installer.exe"
+    ]
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest",
+    "electron-packager": "^17.1.2",
+    "electron-winstaller": "^5.4.0"
+  }
+}
