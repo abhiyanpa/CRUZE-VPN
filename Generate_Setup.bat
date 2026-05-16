@@ -40,13 +40,13 @@ timeout /t 3 >nul
 :: Step 3: Package into ZIP
 echo.
 echo [3/3] Packaging into professional Setup...
-powershell -Command "$source = 'dist\win-unpacked'; $target = 'CRUZE_VPN_Production_Final.zip'; if (Test-Path $target) { Remove-Item $target }; Compress-Archive -Path \"$source\*\" -DestinationPath $target"
+powershell -Command "$source = 'dist\win-unpacked'; $target = 'release.zip'; if (Test-Path $target) { Remove-Item $target }; Compress-Archive -Path \"$source\*\" -DestinationPath $target"
 
 echo.
 echo ========================================
 echo   SUCCESS! ALL STEPS COMPLETE.
 echo ========================================
 echo Your production app is ready:
-echo CRUZE_VPN_Production_Final.zip
+echo release.zip
 echo ========================================
 pause

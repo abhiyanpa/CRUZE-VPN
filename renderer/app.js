@@ -53,13 +53,17 @@ async function doConnect() {
   }
 }
 
-function onConnected() {
+async function onConnected() {
   isConnecting = false;
   isConnected = true;
   app.className = 'app connected';
   statusText.textContent = 'Connected';
   statusHint.textContent = 'Your connection is protected';
-  dIP.textContent = '10.66.66.2';
+  
+  // Fetch real IP and server details
+  const stats = await window.cruzeVPN.getStatus();
+  dIP.textContent = stats.ip || '—';
+  
   setRing(1);
   startTimer();
   startStats();
@@ -312,9 +316,18 @@ function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
 async function updateLabels() {
   try {
     const status = await window.cruzeVPN.getStatus();
-    serverName.textContent = status.location || 'Unknown';
-    serverAddress.textContent = (status.server ? status.server : 'No config') + ' · WireGuard';
-    serverFlag.textContent = getFlagEmoji(status.countryCode);
+    
+    if (status.server && status.server !== 'Unknown') {
+        serverName.textContent = status.location || 'Unknown';
+        serverAddress.textContent = (status.ip || status.server) + ' · WireGuard';
+        serverFlag.textContent = getFlagEmoji(status.countryCode);
+        if (status.connected) dIP.textContent = status.ip || '—';
+    } else {
+        serverName.textContent = 'No server selected';
+        serverAddress.textContent = 'Add a config to start';
+        serverFlag.textContent = '🌍';
+        dIP.textContent = '—';
+    }
   } catch (e) {}
 }
 

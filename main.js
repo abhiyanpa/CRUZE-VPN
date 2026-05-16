@@ -139,14 +139,16 @@ async function refreshServerList() {
   }
   serverList = list;
   
-  // Set active vpnData
+  // Restore last used server or pick first available
   const active = serverList.find(s => s.file === settings.currentServer) || serverList[0];
   if (active) {
     vpnData = active;
+    settings.currentServer = active.file; // Update if we picked the first one
     WG_CONF_PATH = path.join(USER_CONFIGS_DIR, active.file);
+    saveSettings();
   } else {
-    // Reset to empty state if no servers
     vpnData = { server: 'Unknown', location: 'No server selected', endpoint: '—', ip: '—', countryCode: 'UN' };
+    settings.currentServer = null;
   }
 }
 
