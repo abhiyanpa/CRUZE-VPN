@@ -16,10 +16,11 @@
 ## 🚀 Quick Start
 
 ### For Users
-1. Download the latest **CRUZE_VPN_Setup.zip**.
-2. Unzip and run `CRUZE VPN.exe`.
-3. Click the **"+"** icon in the Server tab to add your WireGuard configuration.
-4. Hit the **Power** button to connect.
+1. Download the [Latest Release](https://github.com/abhiyanpa/CRUZE-VPN/releases/latest) (**release.zip**).
+2. Unzip the folder to your preferred location.
+3. Run **CRUZE VPN.exe** as Administrator.
+4. Click the **"+"** icon in the Server tab to add your WireGuard configuration.
+5. Hit the **Power** button to connect.
 
 ### For Developers
 1. Clone the repository:
@@ -50,4 +51,4 @@
 CRUZE VPN requires **Administrative Privileges** to manage network interfaces and create secure tunnels. All IPC channels are strictly isolated for security.
 
 ## 📄 License
-MIT License - Developed by **errcruze** for CRUZE.
+MIT License
